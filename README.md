@@ -67,7 +67,7 @@ geoalert/
 ### 1. Clone & Install
 
 ```bash
-git clone https://github.com/yourname/geoalert.git
+git clone https://github.com/pranv777/geoalert.git
 cd geoalert
 npm install          # installs concurrently at root
 cd backend && npm install
