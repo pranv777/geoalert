@@ -1,0 +1,66 @@
+.subs-page { max-width: 1100px; }
+.subs-page__header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px; }
+.subs-page__header h1 { font-size: 1.6rem; margin-bottom: 4px; }
+
+.subs-page__form-card { margin-bottom: 24px; }
+.subs-page__form-card h3 { margin-bottom: 16px; }
+.subs-page__form-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.subs-page__map { }
+.subs-page__form { display: flex; flex-direction: column; gap: 14px; }
+.subs-page__field { display: flex; flex-direction: column; gap: 5px; }
+.subs-page__field label { font-size: 0.75rem; color: var(--text-muted); font-family: 'Space Mono', monospace; text-transform: uppercase; }
+.subs-page__row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+.subs-page__type-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.subs-page__type-btn { background: var(--bg-elevated); border: 1px solid var(--border-subtle); color: var(--text-secondary); padding: 6px 8px; border-radius: var(--radius-sm); font-size: 0.78rem; font-family: 'Space Mono', monospace; text-transform: uppercase; transition: all 0.15s; }
+.subs-page__type-btn--weather.active  { background: rgba(0,212,255,0.12); border-color: var(--type-weather); color: var(--type-weather); }
+.subs-page__type-btn--traffic.active  { background: rgba(255,214,10,0.12); border-color: var(--type-traffic); color: var(--type-traffic); }
+.subs-page__type-btn--emergency.active{ background: rgba(255,51,102,0.12); border-color: var(--type-emergency); color: var(--type-emergency); }
+.subs-page__type-btn--all.active      { background: rgba(0,255,157,0.12); border-color: var(--accent-green); color: var(--accent-green); }
+
+input[type="range"] {
+  -webkit-appearance: none; appearance: none;
+  height: 4px; background: var(--bg-elevated);
+  border-radius: 2px; outline: none; border: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 14px; height: 14px;
+  border-radius: 50%; background: var(--accent-cyan); cursor: pointer;
+  box-shadow: 0 0 6px var(--accent-cyan);
+}
+
+.subs-page__ok  { background: rgba(0,255,157,0.08); border: 1px solid rgba(0,255,157,0.2); color: var(--accent-green); padding: 8px 12px; border-radius: var(--radius-md); font-size: 0.85rem; }
+.subs-page__err { background: rgba(255,51,102,0.08); border: 1px solid rgba(255,51,102,0.2); color: var(--accent-red); padding: 8px 12px; border-radius: var(--radius-md); font-size: 0.85rem; }
+
+.subs-page__empty { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 60px 20px; color: var(--text-muted); text-align: center; }
+.subs-page__empty span { font-size: 2rem; opacity: 0.4; }
+
+.subs-page__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+
+.subs-card {
+  background: var(--bg-card); border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg); padding: 18px;
+  transition: border-color 0.2s; animation: fadeIn 0.3s ease;
+}
+.subs-card--weather   { border-left: 3px solid var(--type-weather); }
+.subs-card--traffic   { border-left: 3px solid var(--type-traffic); }
+.subs-card--emergency { border-left: 3px solid var(--type-emergency); }
+.subs-card--all       { border-left: 3px solid var(--accent-green); }
+
+.subs-card__header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.subs-card__type-badge--weather   { background: rgba(0,212,255,0.12); color: var(--type-weather); }
+.subs-card__type-badge--traffic   { background: rgba(255,214,10,0.12); color: var(--type-traffic); }
+.subs-card__type-badge--emergency { background: rgba(255,51,102,0.12); color: var(--type-emergency); }
+.subs-card__type-badge--all       { background: rgba(0,255,157,0.12); color: var(--accent-green); }
+.subs-card__freq { font-size: 0.72rem; color: var(--text-muted); font-family: 'Space Mono', monospace; }
+
+.subs-card__name { font-weight: 600; font-size: 0.95rem; margin-bottom: 10px; }
+.subs-card__details { display: flex; flex-direction: column; gap: 4px; margin-bottom: 14px; }
+.subs-card__details span { font-size: 0.78rem; color: var(--text-secondary); }
+
+.subs-card__actions { display: flex; gap: 8px; }
+
+@media (max-width: 768px) {
+  .subs-page__form-layout { grid-template-columns: 1fr; }
+  .subs-page__type-grid { grid-template-columns: repeat(2, 1fr); }
+}

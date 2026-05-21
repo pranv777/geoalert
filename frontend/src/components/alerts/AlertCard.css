@@ -1,0 +1,85 @@
+.alert-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  animation: fadeIn 0.3s ease;
+}
+.alert-card:hover { border-color: var(--border-active); }
+
+.alert-card--critical { border-left: 3px solid var(--severity-critical); }
+.alert-card--high     { border-left: 3px solid var(--severity-high); }
+.alert-card--medium   { border-left: 3px solid var(--severity-medium); }
+.alert-card--low      { border-left: 3px solid var(--severity-low); }
+
+.alert-card__header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.alert-card__icon { font-size: 1.3rem; }
+
+.alert-card__badges { display: flex; gap: 6px; flex: 1; }
+
+.alert-card__type-badge--weather  { background: rgba(0,212,255,0.12); color: var(--type-weather); }
+.alert-card__type-badge--traffic  { background: rgba(255,214,10,0.12); color: var(--type-traffic); }
+.alert-card__type-badge--emergency{ background: rgba(255,51,102,0.12); color: var(--type-emergency); }
+.alert-card__type-badge--system   { background: rgba(124,58,237,0.12); color: var(--type-system); }
+
+.alert-card__sev-badge--low      { background: rgba(0,255,157,0.1); color: var(--severity-low); }
+.alert-card__sev-badge--medium   { background: rgba(255,214,10,0.1); color: var(--severity-medium); }
+.alert-card__sev-badge--high     { background: rgba(255,107,53,0.1); color: var(--severity-high); }
+.alert-card__sev-badge--critical { background: rgba(255,51,102,0.1); color: var(--severity-critical); }
+
+.alert-card__deactivate {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  margin-left: auto;
+  padding: 4px 6px;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+.alert-card__deactivate:hover { background: rgba(255,51,102,0.1); color: var(--accent-red); }
+
+.alert-card__title {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.alert-card__message {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+
+.alert-card__footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.alert-card__location,
+.alert-card__radius,
+.alert-card__time {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-family: 'Space Mono', monospace;
+}
+
+.alert-card__location { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.alert-card__affected {
+  margin-top: 8px;
+  font-size: 0.75rem;
+  color: var(--accent-cyan);
+  font-family: 'Space Mono', monospace;
+}

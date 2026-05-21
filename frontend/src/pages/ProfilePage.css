@@ -1,0 +1,140 @@
+.profile-page { max-width: 960px; }
+.profile-page__header { margin-bottom: 24px; }
+.profile-page__header h1 { font-size: 1.6rem; margin-bottom: 4px; }
+
+.profile-page__grid {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+/* Left card */
+.profile-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  position: sticky;
+  top: 24px;
+}
+
+.profile-card__avatar {
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.8rem; font-weight: 700;
+  color: var(--bg-primary);
+  box-shadow: 0 0 24px rgba(0,212,255,0.3);
+}
+
+.profile-card__name { font-size: 1.1rem; font-weight: 700; }
+.profile-card__email { font-size: 0.82rem; color: var(--text-secondary); }
+
+.profile-card__role { margin-top: 4px; }
+.profile-card__role--admin { background: rgba(124,58,237,0.15); color: var(--accent-purple); }
+.profile-card__role--user  { background: rgba(0,212,255,0.1); color: var(--accent-cyan); }
+
+.profile-card__stats {
+  width: 100%;
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.profile-card__stat {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.82rem;
+}
+.profile-card__stat-label { color: var(--text-muted); }
+.profile-card__stat-value { font-weight: 600; }
+
+/* Right column */
+.profile-page__right { display: flex; flex-direction: column; gap: 16px; }
+
+.profile-section__title {
+  font-size: 0.95rem;
+  margin-bottom: 14px;
+  color: var(--text-primary);
+}
+
+.profile-section__form { display: flex; flex-direction: column; gap: 10px; }
+
+.profile-current-loc {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 10px 12px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  margin-bottom: 10px;
+}
+
+.profile-coords-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+.profile-status {
+  padding: 7px 12px;
+  border-radius: var(--radius-md);
+  font-size: 0.83rem;
+}
+.profile-status--ok  { background: rgba(0,255,157,0.08); border: 1px solid rgba(0,255,157,0.2); color: var(--accent-green); }
+.profile-status--err { background: rgba(255,51,102,0.08); border: 1px solid rgba(255,51,102,0.2); color: var(--accent-red); }
+
+/* Prefs */
+.profile-prefs { display: flex; flex-direction: column; gap: 2px; }
+
+.profile-pref-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.profile-pref-row:last-child { border-bottom: none; }
+
+.profile-pref-icon { font-size: 1.1rem; flex-shrink: 0; }
+.profile-pref-label { flex: 1; font-size: 0.88rem; font-weight: 500; }
+
+/* Toggle */
+.profile-toggle { position: relative; display: inline-block; cursor: pointer; flex-shrink: 0; }
+.profile-toggle input { opacity: 0; width: 0; height: 0; position: absolute; }
+
+.profile-toggle__track {
+  display: block;
+  width: 42px; height: 24px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  transition: background 0.2s, border-color 0.2s;
+  position: relative;
+}
+.profile-toggle input:checked ~ .profile-toggle__track {
+  background: rgba(0,212,255,0.2);
+  border-color: var(--accent-cyan);
+}
+
+.profile-toggle__thumb {
+  position: absolute;
+  top: 3px; left: 3px;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  transition: transform 0.2s, background 0.2s;
+}
+.profile-toggle input:checked ~ .profile-toggle__track .profile-toggle__thumb {
+  transform: translateX(18px);
+  background: var(--accent-cyan);
+  box-shadow: 0 0 6px var(--accent-cyan);
+}
+
+@media (max-width: 768px) {
+  .profile-page__grid { grid-template-columns: 1fr; }
+  .profile-card { position: static; }
+}
